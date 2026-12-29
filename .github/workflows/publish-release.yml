@@ -1,0 +1,30 @@
+name: Publish Phoenix Signer 2.6
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/publish-release.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Publish the approved ZIP
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          repo="$GITHUB_REPOSITORY"
+          tag="v2.6"
+          if gh release view "$tag" --repo "$repo" >/dev/null 2>&1; then
+            echo "Release already exists."
+            exit 0
+          fi
+          gh api "repos/$repo/contents/releases/Phoenix_Signer.zip?ref=$GITHUB_SHA" -H "Accept: application/vnd.github.raw+json" > Phoenix_Signer.zip
+          echo "96c9bc509d91644a534b234c0aa94f9506d163cf  Git blob SHA-1 (for reference)"
+          test "$(git hash-object Phoenix_Signer.zip)" = "96c9bc509d91644a534b234c0aa94f9506d163cf"
+          unzip -tq Phoenix_Signer.zip
+          gh release create "$tag" Phoenix_Signer.zip --repo "$repo" --target "$GITHUB_SHA" --title "Phoenix Signer 2.6" --notes "macOS Ventura or later. Ten languages, live language switching, local signature verification, and temporary backup/restore. Extract Phoenix Signer.app from the ZIP. Independent, unofficial utility."
