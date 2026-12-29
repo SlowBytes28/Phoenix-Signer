@@ -23,7 +23,9 @@ jobs:
             echo "Release already exists."
             exit 0
           fi
-          gh api "repos/$repo/contents/releases/Phoenix_Signer.zip?ref=$GITHUB_SHA" -H "Accept: application/vnd.github.raw+json" > Phoenix_Signer.zip
+          git init --quiet
+          git fetch --quiet --depth=1 "https://github.com/$repo.git" "$GITHUB_SHA"
+          git show FETCH_HEAD:releases/Phoenix_Signer.zip > Phoenix_Signer.zip
           echo "96c9bc509d91644a534b234c0aa94f9506d163cf  Git blob SHA-1 (for reference)"
           test "$(git hash-object Phoenix_Signer.zip)" = "96c9bc509d91644a534b234c0aa94f9506d163cf"
           unzip -tq Phoenix_Signer.zip
