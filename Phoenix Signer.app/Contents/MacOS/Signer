@@ -1,0 +1,4 @@
+#!/bin/bash
+set -e
+RES="$(cd "$(dirname "$0")/../Resources" && pwd -P)"
+exec /usr/bin/osascript -l JavaScript "$RES/Signer.js" "$RES"
