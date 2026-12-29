@@ -27,3 +27,7 @@ The app is a self-contained native macOS app bundle. The JavaScript for Automati
 ![Interface concept](assets/preview.png)
 
 The illustration is a design mockup; native macOS controls may differ. Discord is a trademark of its respective owner.
+
+## License
+
+The original project source code and documentation are available under the [MIT License](LICENSE). Third-party names, logos, and trademarks, including the Discord mark in the artwork, are not licensed by this project. Phoenix Signer is independent and is not endorsed by Discord.
