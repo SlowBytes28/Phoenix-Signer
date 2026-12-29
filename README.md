@@ -6,7 +6,7 @@ An independent macOS utility to check and, when necessary, locally re-sign an au
 
 ## Installation
 
-Download `Phoenix_Signer.zip` from Releases (or the releases folder), extract it, and move `Phoenix Signer.app` to Applications. Requires macOS Ventura (13) or later. Tested by the user on Intel macOS Ventura; Apple Silicon compatibility is intended but has not been physically verified.
+Download [Phoenix Signer.zip](releases/Phoenix_Signer.zip) from the repository, or visit [Releases](https://github.com/SlowBytes28/Phoenix-Signer/releases), extract it, and move `Phoenix Signer.app` to Applications. Requires macOS Ventura (13) or later. Tested on Intel macOS Ventura; Apple Silicon compatibility is intended but has not been physically verified.
 
 ## Usage
 
